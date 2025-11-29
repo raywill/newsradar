@@ -44,8 +44,15 @@ class BaseBlogPlugin(BaseDataSource, ABC):
         # 初始化HTTP会话
         self.session = requests.Session()
         self.session.headers.update({
-            'User-Agent': self.config.get('user_agent', f'{company_name}-Blog-Bot/1.0')
+            'User-Agent': self.config.get('user_agent', f'{company_name}-Blog-Bot/1.0'),
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.5',
+            'Accept-Encoding': 'gzip, deflate',
+            'Connection': 'keep-alive',
         })
+        
+        # 禁用系统代理以避免SOCKS代理问题
+        self.session.trust_env = False
         
         # 初始化过滤器和渲染器
         self.filter_manager = FilterManager()
@@ -92,8 +99,30 @@ class BaseBlogPlugin(BaseDataSource, ABC):
     def _fetch_blog_articles(self) -> List[Dict[str, Any]]:
         """获取博客文章列表 - 子类实现"""
         logger.info(f"访问{self.company_name}博客: {self.blog_url}")
+        
+        # 配置重试策略
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
+        
+        retry_strategy = Retry(
+            total=3,
+            backoff_factor=1,
+            status_forcelist=[429, 500, 502, 503, 504],
+        )
+        
+        adapter = HTTPAdapter(max_retries=retry_strategy)
+        self.session.mount("http://", adapter)
+        self.session.mount("https://", adapter)
+        
         try:
-            response = self.session.get(self.blog_url, timeout=self.config.get('timeout', 30))
+            # 增加超时时间并添加连接池参数
+            timeout = self.config.get('timeout', 30)
+            response = self.session.get(
+                self.blog_url, 
+                timeout=timeout,
+                allow_redirects=True,
+                stream=False
+            )
             logger.info(f"{self.company_name}博客 响应状态: {response.status_code}")
             response.raise_for_status()
             
@@ -104,6 +133,16 @@ class BaseBlogPlugin(BaseDataSource, ABC):
             
         except requests.RequestException as e:
             logger.error(f"{self.company_name}博客 访问 {self.blog_url} 失败: {e}")
+            
+            # 提供网络诊断信息
+            import socket
+            try:
+                host = self.blog_url.split('/')[2]
+                ip = socket.gethostbyname(host)
+                logger.info(f"DNS解析 {host} -> {ip}")
+            except Exception as dns_e:
+                logger.warning(f"DNS解析失败: {dns_e}")
+            
             return []
     
     @abstractmethod

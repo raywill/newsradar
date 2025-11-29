@@ -2,10 +2,18 @@ name: 爬取数据并部署
 
 on:
   schedule:
-    # 每6小时运行一次
-    - cron: '0 */6 * * *'
+    # 每天北京时间早上8点运行
+    - cron: '0 0 * * *'
+    # 每天北京时间晚上8点运行
+    - cron: '0 12 * * *'
   # 允许手动触发
   workflow_dispatch:
+    inputs:
+      debug_mode:
+        description: '启用调试模式'
+        required: false
+        default: 'false'
+        type: boolean
   # 推送时运行
   push:
     branches: [ main, master ]
@@ -15,6 +23,9 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/src
+
 jobs:
   crawl-and-deploy:
     runs-on: ubuntu-latest
@@ -22,52 +33,156 @@ jobs:
     steps:
     - name: 检出代码
       uses: actions/checkout@v4
-      
+      with:
+        fetch-depth: 0
+        
     - name: 设置Python环境
       uses: actions/setup-python@v4
       with:
         python-version: '3.9'
         cache: 'pip'
         
-    - name: 安装依赖
+    - name: 安装系统依赖
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y curl wget dnsutils
+        
+    - name: 安装Python依赖
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         
+    - name: 网络连接测试
+      run: |
+        echo "=== 网络诊断 ==="
+        echo "测试DNS解析:"
+        nslookup news.ycombinator.com || echo "DNS解析失败"
+        echo "测试网络连接:"
+        curl -I --connect-timeout 10 https://news.ycombinator.com || echo "HackerNews连接失败"
+        curl -I --connect-timeout 10 https://huggingface.co || echo "HuggingFace连接失败"
+        
+    - name: 设置环境变量
+      run: |
+        echo "PYTHONPATH=$PYTHONPATH" >> $GITHUB_ENV
+        echo "TZ=Asia/Shanghai" >> $GITHUB_ENV
+        
     - name: 运行爬虫
+      id: crawl
+      continue-on-error: true
       run: |
         python -c "
         import sys
-        sys.path.append('src')
-        from crawler import NewsRadarCrawler
-        from web.generator import WebGenerator
+        import os
         import logging
+        from datetime import datetime
         
-        logging.basicConfig(level=logging.INFO)
+        # 设置日志
+        logging.basicConfig(
+            level=logging.INFO,
+            format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+            handlers=[
+                logging.FileHandler('logs/github_action.log'),
+                logging.StreamHandler()
+            ]
+        )
         
-        # 运行爬虫
-        crawler = NewsRadarCrawler()
-        results = crawler.crawl_all()
-        print(f'爬取完成: {results}')
+        # 添加src到路径
+        sys.path.insert(0, 'src')
         
-        # 生成网页
-        generator = WebGenerator()
-        generator.generate_all()
-        print('网页生成完成')
+        try:
+            from crawler import NewsRadarCrawler
+            from web.generator import WebGenerator
+            
+            print(f'开始爬取任务 - {datetime.now()}')
+            
+            # 运行爬虫
+            crawler = NewsRadarCrawler()
+            results = crawler.crawl_all()
+            print(f'爬取完成: {results}')
+            
+            # 生成网页
+            generator = WebGenerator()
+            generator.generate_all()
+            print('网页生成完成')
+            
+            # 输出统计信息
+            with open('logs/crawl_summary.txt', 'w') as f:
+                f.write(f'爬取时间: {datetime.now()}\\n')
+                f.write(f'爬取结果: {results}\\n')
+                
+        except Exception as e:
+            print(f'爬取失败: {e}')
+            import traceback
+            traceback.print_exc()
+            exit(1)
         "
         
+    - name: 生成爬取报告
+      if: always()
+      run: |
+        echo "## 爬取任务报告" > crawl_report.md
+        echo "- 运行时间: $(date)" >> crawl_report.md
+        echo "- 运行状态: ${{ steps.crawl.outcome }}" >> crawl_report.md
+        echo "- 提交SHA: ${{ github.sha }}" >> crawl_report.md
+        
+        if [ -f "logs/crawl_summary.txt" ]; then
+          cat logs/crawl_summary.txt >> crawl_report.md
+        fi
+        
+        if [ -f "logs/github_action.log" ]; then
+          echo "## 详细日志" >> crawl_report.md
+          echo "\`\`\`" >> crawl_report.md
+          tail -50 logs/github_action.log >> crawl_report.md
+          echo "\`\`\`" >> crawl_report.md
+        fi
+        
+        cat crawl_report.md
+        
     - name: 部署到GitHub Pages
+      if: success()
       uses: peaceiris/actions-gh-pages@v3
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./static
         publish_branch: gh-pages
+        cname: ${{ vars.CUSTOM_DOMAIN }}
         
     - name: 上传数据文件
+      if: always()
       uses: actions/upload-artifact@v3
       with:
-        name: crawl-data
+        name: crawl-data-${{ github.run_number }}
         path: |
           data/
           logs/
-        retention-days: 7
+          crawl_report.md
+        retention-days: 30
+        
+    - name: 创建最新数据链接
+      if: success()
+      run: |
+        # 创建指向最新数据的符号链接
+        LATEST_DATE=$(date +%Y-%m-%d)
+        echo "Latest crawl date: $LATEST_DATE"
+        
+        # 更新README中的最新数据信息
+        if [ -f "README.md" ]; then
+          sed -i "s/最新更新时间:.*/最新更新时间: $(date '+%Y-%m-%d %H:%M:%S')/" README.md
+        fi
+        
+    - name: 提交数据更新
+      if: success()
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        
+        # 添加数据文件（如果存在）
+        git add data/ logs/ README.md || true
+        
+        # 检查是否有变更
+        if git diff --staged --quiet; then
+          echo "没有数据更新"
+        else
+          git commit -m "自动更新: $(date '+%Y-%m-%d %H:%M:%S')"
+          git push
+        fi

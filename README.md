@@ -99,15 +99,37 @@ DATASOURCES = {
 
 ## 🌐 GitHub Pages部署
 
-1. **Fork本项目**
+### 一键部署
+
+1. **创建仓库**
+   ```bash
+   # 在GitHub上创建新仓库后
+   git remote add origin https://github.com/YOUR_USERNAME/newsradar.git
+   git branch -M main
+   git push -u origin main
+   ```
+
 2. **启用GitHub Pages**
-   - 进入仓库 Settings → Pages
-   - 选择 Deploy from a branch
-   - 选择 gh-pages 分支
+   - 进入仓库 **Settings** → **Pages**
+   - 选择 **Deploy from a branch**
+   - 选择 **gh-pages** 分支和 **/(root)** 目录
+   - 保存设置
+
 3. **自动运行**
-   - 每6小时自动爬取数据
+   - **每天8:00和20:00**（北京时间）自动爬取
    - 推送代码时自动更新
-   - 可手动触发 Actions
+   - 可手动触发 **Actions** → **爬取数据并部署**
+
+### 访问网站
+- **GitHub Pages**: `https://YOUR_USERNAME.github.io/newsradar/`
+- **自定义域名**: 支持配置自定义域名
+
+### 监控状态
+- **Actions页面**: 查看运行日志和状态
+- **Artifacts**: 下载每次爬取的数据和日志
+- **Issues**: 查看自动生成的爬取报告
+
+📖 **详细部署指南**: 查看 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)
 
 ## 🔧 添加新数据源
 

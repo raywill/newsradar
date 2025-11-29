@@ -32,6 +32,7 @@ class PluginManager:
         ('anthropic_blog', '.blogs.anthropic_blog.plugin', 'AnthropicBlogPlugin'),
         ('techcrunch_ai', '.blogs.techcrunch_ai.plugin', 'TechCrunchAIPlugin'),
         ('huggingface_blog', '.blogs.huggingface_blog.plugin', 'HuggingFaceBlogPlugin'),
+        ('hackernews', '.blogs.hackernews.plugin', 'HackerNewsPlugin'),
         ]
         
         for plugin_name, module_path, class_name in plugins_to_register:
