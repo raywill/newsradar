@@ -11,7 +11,9 @@ import re
 import logging
 
 from ..base import BaseDataSource
-from .config import DEFAULT_CONFIG, GITHUB_TRENDING_URLS, AI_KEYWORDS
+from .config import DEFAULT_CONFIG, GITHUB_TRENDING_URLS
+from ...filters.filter_manager import FilterManager
+from ...filters.ai_filter import AIContentFilter
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +36,12 @@ class GitHubTrendingPlugin(BaseDataSource):
         self.session.headers.update({
             'User-Agent': self.config.get('user_agent', 'AI-Radar-Bot/1.0')
         })
+        
+        # 初始化过滤器
+        self.filter_manager = FilterManager()
+        if self.config.get('enable_ai_filter', True):
+            ai_filter = AIContentFilter()
+            self.filter_manager.add_filter(ai_filter)
     
     def is_enabled(self) -> bool:
         """检查插件是否启用"""
@@ -55,6 +63,12 @@ class GitHubTrendingPlugin(BaseDataSource):
                 logger.info(f"GitHub Trending [{language}]: 获取 {len(items)} 个项目")
             except Exception as e:
                 logger.error(f"GitHub Trending [{language}] 失败: {e}")
+        
+        # 应用过滤器（入库前过滤）
+        if self.filter_manager.filters:
+            filtered_items = self.filter_manager.filter_items(all_items)
+            logger.info(f"过滤后: {len(all_items)} -> {len(filtered_items)} 个项目")
+            return filtered_items[:max_items]
         
         return all_items[:max_items]
     
@@ -144,8 +158,8 @@ class GitHubTrendingPlugin(BaseDataSource):
             if topic:
                 topics.append(topic)
         
-        # 判断是否AI相关
-        is_ai_related = self._is_ai_related(description, repo_name, topics)
+        # 注意：AI检测现在由过滤器处理，这里不再单独判断
+        is_ai_related = True  # 默认设为True，实际过滤由FilterManager处理
         
         return {
             'title': repo_name,
@@ -183,28 +197,21 @@ class GitHubTrendingPlugin(BaseDataSource):
         except ValueError:
             return 0
     
-    def _is_ai_related(self, description: str, repo_name: str, topics: List[str]) -> bool:
-        """判断项目是否与AI相关"""
-        all_text = f"{repo_name} {description} {' '.join(topics)}".lower()
-        
-        for keyword in AI_KEYWORDS:
-            if keyword in all_text:
-                return True
-        
-        return False
+    # _is_ai_related 方法已移除，AI检测由过滤器统一处理
     
     def get_info(self) -> Dict[str, Any]:
         """获取插件信息"""
         return {
             'name': 'github_trending',
-            'version': '1.0.0',
-            'description': 'GitHub Trending 数据源插件',
+            'version': '1.1.0',
+            'description': 'GitHub Trending 数据源插件，支持AI内容过滤',
             'author': 'AI Radar Team',
             'config_schema': {
                 'enabled': {'type': 'bool', 'default': True},
                 'period': {'type': 'str', 'default': 'daily', 'choices': ['daily', 'weekly']},
                 'languages': {'type': 'list', 'default': ['python', 'javascript', 'rust', 'typescript']},
                 'max_items': {'type': 'int', 'default': 50},
-                'timeout': {'type': 'int', 'default': 30}
+                'timeout': {'type': 'int', 'default': 30},
+                'enable_ai_filter': {'type': 'bool', 'default': True}
             }
         }

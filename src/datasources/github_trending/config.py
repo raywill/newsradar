@@ -10,7 +10,8 @@ DEFAULT_CONFIG = {
     'languages': ['python', 'javascript', 'rust', 'typescript'],
     'max_items': 50,
     'timeout': 30,
-    'user_agent': 'AI-Radar-Bot/1.0'
+    'user_agent': 'AI-Radar-Bot/1.0',
+    'enable_ai_filter': True  # 是否启用AI内容过滤
 }
 
 # GitHub Trending URLs
@@ -29,14 +30,4 @@ GITHUB_TRENDING_URLS = {
     }
 }
 
-# AI相关关键词
-AI_KEYWORDS = [
-    'ai', 'rag', 'vector', 'artificial intelligence', 'machine learning', 'ml', 'deep learning', 'dl',
-    'neural network', 'transformer', 'gpt', 'llm', 'large language model',
-    'computer vision', 'cv', 'nlp', 'natural language processing',
-    'reinforcement learning', 'rl', 'generative', 'diffusion',
-    'pytorch', 'tensorflow', 'jax', 'huggingface', 'openai',
-    'stable diffusion', 'chatgpt', 'bert', 'llama', 'gemini',
-    'autonomous', 'robotics', 'vision', 'speech', 'text generation',
-    'image generation', 'model', 'training', 'inference'
-]
+# AI相关关键词已移至 filters/ai_filter.py
