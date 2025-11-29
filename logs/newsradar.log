@@ -27,3 +27,434 @@
 2025-11-29 14:24:22,847 - src.web.generator - INFO - 首页生成完成: /Users/xiaochu.yh/code/raywill/newsradar/static/index.html
 2025-11-29 14:24:22,850 - src.web.generator - INFO - 历史页面生成完成: 2025-11-29.html
 2025-11-29 14:24:22,851 - src.web.generator - INFO - 所有页面生成完成
+2025-11-29 16:24:37,086 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: github_trending
+2025-11-29 16:24:37,088 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: huggingface_models
+2025-11-29 16:24:37,095 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: openai_blog
+2025-11-29 16:24:37,100 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: anthropic_blog
+2025-11-29 16:24:37,102 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: google_blog
+2025-11-29 16:24:37,108 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: meta_blog
+2025-11-29 16:24:37,112 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: mistral_blog
+2025-11-29 16:24:37,115 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: xai_blog
+2025-11-29 16:24:37,115 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:24:37,116 - src.datasources.plugin_manager - INFO - ✅ 启用插件: github_trending
+2025-11-29 16:24:37,116 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:24:37,116 - src.datasources.plugin_manager - INFO - ✅ 启用插件: huggingface_models
+2025-11-29 16:24:37,116 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:24:37,116 - src.datasources.plugin_manager - INFO - ✅ 启用插件: openai_blog
+2025-11-29 16:24:37,116 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:24:37,116 - src.datasources.plugin_manager - INFO - ✅ 启用插件: anthropic_blog
+2025-11-29 16:24:37,116 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:24:37,116 - src.datasources.plugin_manager - INFO - ✅ 启用插件: google_blog
+2025-11-29 16:24:37,116 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:24:37,116 - src.datasources.plugin_manager - INFO - ✅ 启用插件: meta_blog
+2025-11-29 16:24:37,116 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:24:37,116 - src.datasources.plugin_manager - INFO - ✅ 启用插件: mistral_blog
+2025-11-29 16:24:37,116 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:24:37,116 - src.datasources.plugin_manager - INFO - ✅ 启用插件: xai_blog
+2025-11-29 16:24:37,116 - src.crawler - INFO - 开始爬取 8 个插件
+2025-11-29 16:24:40,580 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python]: 获取 17 个项目
+2025-11-29 16:24:43,206 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript]: 获取 15 个项目
+2025-11-29 16:24:45,523 - src.datasources.github_trending.plugin - INFO - GitHub Trending [rust]: 获取 21 个项目
+2025-11-29 16:24:47,760 - src.datasources.github_trending.plugin - INFO - GitHub Trending [typescript]: 获取 17 个项目
+2025-11-29 16:24:47,761 - src.filters.filter_manager - INFO - 过滤完成: 70 -> 30 (40 个被过滤)
+2025-11-29 16:24:47,761 - src.datasources.github_trending.plugin - INFO - 过滤后: 70 -> 30 个项目
+2025-11-29 16:24:47,761 - src.datasources.base.github_trending - INFO - 从 github_trending 获取了 30 条有效数据
+2025-11-29 16:24:47,785 - src.crawler - INFO - 插件 github_trending: 获取 30 条，新增 0 条
+2025-11-29 16:24:47,785 - src.datasources.huggingface_models.plugin - INFO - 请求HuggingFace API: https://huggingface.co/api/models?limit=30&sort=lastModified&direction=-1&full=true&filter=text-generation%2Cimage-classification%2Ctext-classification%2Cquestion-answering%2Ctranslation%2Csummarization%2Cfill-mask%2Ctoken-classification%2Csentence-similarity%2Cfeature-extraction&downloads=gte%3A100
+2025-11-29 16:25:47,868 - src.datasources.huggingface_models.plugin - ERROR - HuggingFace API请求失败: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models?limit=30&sort=lastModified&direction=-1&full=true&filter=text-generation%2Cimage-classification%2Ctext-classification%2Cquestion-answering%2Ctranslation%2Csummarization%2Cfill-mask%2Ctoken-classification%2Csentence-similarity%2Cfeature-extraction&downloads=gte%3A100 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x103fab610>, 'Connection to huggingface.co timed out. (connect timeout=30)'))
+2025-11-29 16:25:47,869 - src.datasources.huggingface_models.plugin - INFO - HuggingFace过滤后: 0 -> 0 个模型
+2025-11-29 16:25:47,869 - src.datasources.base.huggingface_models - INFO - 从 huggingface_models 获取了 0 条有效数据
+2025-11-29 16:25:47,869 - src.crawler - INFO - 插件 huggingface_models: 获取 0 条，新增 0 条
+2025-11-29 16:25:50,106 - src.datasources.blogs.base_blog - ERROR - OpenAI博客请求失败: 403 Client Error: Forbidden for url: https://openai.com/blog
+2025-11-29 16:25:50,107 - src.datasources.blogs.base_blog - INFO - OpenAI博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:25:50,108 - src.datasources.base.openai_blog - INFO - 从 openai_blog 获取了 0 条有效数据
+2025-11-29 16:25:50,108 - src.crawler - INFO - 插件 openai_blog: 获取 0 条，新增 0 条
+2025-11-29 16:25:51,425 - src.filters.filter_manager - INFO - 过滤完成: 1 -> 1 (0 个被过滤)
+2025-11-29 16:25:51,425 - src.datasources.blogs.base_blog - INFO - Anthropic博客过滤后: 1 -> 1 篇文章
+2025-11-29 16:25:51,425 - src.datasources.base.anthropic_blog - INFO - 从 anthropic_blog 获取了 1 条有效数据
+2025-11-29 16:25:51,427 - src.crawler - INFO - 插件 anthropic_blog: 获取 1 条，新增 1 条
+2025-11-29 16:26:21,967 - src.datasources.blogs.base_blog - ERROR - Google博客请求失败: HTTPSConnectionPool(host='ai.googleblog.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x103faae90>, 'Connection to ai.googleblog.com timed out. (connect timeout=30)'))
+2025-11-29 16:26:21,968 - src.datasources.blogs.base_blog - INFO - Google博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:26:21,969 - src.datasources.base.google_blog - INFO - 从 google_blog 获取了 0 条有效数据
+2025-11-29 16:26:21,969 - src.crawler - INFO - 插件 google_blog: 获取 0 条，新增 0 条
+2025-11-29 16:27:26,805 - src.datasources.blogs.base_blog - ERROR - Meta博客请求失败: HTTPSConnectionPool(host='ai.meta.com', port=443): Max retries exceeded with url: /blog (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x103fab250>, 'Connection to ai.meta.com timed out. (connect timeout=30)'))
+2025-11-29 16:27:26,806 - src.datasources.blogs.base_blog - INFO - Meta博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:27:26,807 - src.datasources.base.meta_blog - INFO - 从 meta_blog 获取了 0 条有效数据
+2025-11-29 16:27:26,807 - src.crawler - INFO - 插件 meta_blog: 获取 0 条，新增 0 条
+2025-11-29 16:27:30,674 - src.datasources.blogs.base_blog - INFO - Mistral博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:27:30,675 - src.datasources.base.mistral_blog - INFO - 从 mistral_blog 获取了 0 条有效数据
+2025-11-29 16:27:30,675 - src.crawler - INFO - 插件 mistral_blog: 获取 0 条，新增 0 条
+2025-11-29 16:28:51,943 - src.datasources.blogs.base_blog - ERROR - xAI博客请求失败: HTTPSConnectionPool(host='x.ai', port=443): Max retries exceeded with url: /news (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x103fab250>, 'Connection to x.ai timed out. (connect timeout=30)'))
+2025-11-29 16:28:51,945 - src.datasources.blogs.base_blog - INFO - xAI博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:28:51,945 - src.datasources.base.xai_blog - INFO - 从 xai_blog 获取了 0 条有效数据
+2025-11-29 16:28:51,946 - src.crawler - INFO - 插件 xai_blog: 获取 0 条，新增 0 条
+2025-11-29 16:28:51,951 - src.crawler - INFO - 爬取完成: 总共 31 条，新增 1 条
+2025-11-29 16:30:14,158 - src.web.generator - INFO - 首页生成完成: /Users/xiaochu.yh/code/raywill/newsradar/static/index.html
+2025-11-29 16:30:14,162 - src.web.generator - INFO - 历史页面生成完成: 2025-11-29.html
+2025-11-29 16:30:14,163 - src.web.generator - INFO - 所有页面生成完成
+2025-11-29 16:38:12,958 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: github_trending
+2025-11-29 16:38:12,959 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: huggingface_models
+2025-11-29 16:38:12,960 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: openai_blog
+2025-11-29 16:38:12,960 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: anthropic_blog
+2025-11-29 16:38:12,961 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: google_blog
+2025-11-29 16:38:12,961 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: meta_blog
+2025-11-29 16:38:12,961 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: mistral_blog
+2025-11-29 16:38:12,962 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: xai_blog
+2025-11-29 16:38:12,962 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: techcrunch_ai
+2025-11-29 16:38:12,962 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,962 - src.datasources.plugin_manager - INFO - ✅ 启用插件: github_trending
+2025-11-29 16:38:12,962 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,962 - src.datasources.plugin_manager - INFO - ✅ 启用插件: huggingface_models
+2025-11-29 16:38:12,962 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,962 - src.datasources.plugin_manager - INFO - ✅ 启用插件: openai_blog
+2025-11-29 16:38:12,962 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,963 - src.datasources.plugin_manager - INFO - ✅ 启用插件: anthropic_blog
+2025-11-29 16:38:12,963 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,963 - src.datasources.plugin_manager - INFO - ✅ 启用插件: google_blog
+2025-11-29 16:38:12,963 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,963 - src.datasources.plugin_manager - INFO - ✅ 启用插件: meta_blog
+2025-11-29 16:38:12,963 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,963 - src.datasources.plugin_manager - INFO - ✅ 启用插件: mistral_blog
+2025-11-29 16:38:12,963 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,963 - src.datasources.plugin_manager - INFO - ✅ 启用插件: xai_blog
+2025-11-29 16:38:12,963 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:38:12,963 - src.datasources.plugin_manager - INFO - ✅ 启用插件: techcrunch_ai
+2025-11-29 16:38:12,963 - src.crawler - INFO - 开始爬取 9 个插件
+2025-11-29 16:38:14,838 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python]: 获取 17 个项目
+2025-11-29 16:38:16,737 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript]: 获取 15 个项目
+2025-11-29 16:38:18,308 - src.datasources.github_trending.plugin - INFO - GitHub Trending [rust]: 获取 21 个项目
+2025-11-29 16:38:20,569 - src.datasources.github_trending.plugin - INFO - GitHub Trending [typescript]: 获取 17 个项目
+2025-11-29 16:38:20,570 - src.filters.filter_manager - INFO - 过滤完成: 70 -> 30 (40 个被过滤)
+2025-11-29 16:38:20,570 - src.datasources.github_trending.plugin - INFO - 过滤后: 70 -> 30 个项目
+2025-11-29 16:38:20,570 - src.datasources.base.github_trending - INFO - 从 github_trending 获取了 30 条有效数据
+2025-11-29 16:38:20,639 - src.crawler - INFO - 插件 github_trending: 获取 30 条，新增 0 条
+2025-11-29 16:38:20,639 - src.datasources.huggingface_models.plugin - INFO - 请求HuggingFace API: https://huggingface.co/api/models?limit=30&sort=lastModified&direction=-1&full=true&filter=text-generation%2Cimage-classification%2Ctext-classification%2Cquestion-answering%2Ctranslation%2Csummarization%2Cfill-mask%2Ctoken-classification%2Csentence-similarity%2Cfeature-extraction&downloads=gte%3A100
+2025-11-29 16:39:20,680 - src.datasources.huggingface_models.plugin - ERROR - HuggingFace API请求失败: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models?limit=30&sort=lastModified&direction=-1&full=true&filter=text-generation%2Cimage-classification%2Ctext-classification%2Cquestion-answering%2Ctranslation%2Csummarization%2Cfill-mask%2Ctoken-classification%2Csentence-similarity%2Cfeature-extraction&downloads=gte%3A100 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10d6c5590>, 'Connection to huggingface.co timed out. (connect timeout=30)'))
+2025-11-29 16:39:20,681 - src.datasources.huggingface_models.plugin - INFO - HuggingFace过滤后: 0 -> 0 个模型
+2025-11-29 16:39:20,681 - src.datasources.base.huggingface_models - INFO - 从 huggingface_models 获取了 0 条有效数据
+2025-11-29 16:39:20,682 - src.crawler - INFO - 插件 huggingface_models: 获取 0 条，新增 0 条
+2025-11-29 16:39:21,491 - src.datasources.blogs.base_blog - ERROR - OpenAI博客请求失败: 403 Client Error: Forbidden for url: https://openai.com/blog
+2025-11-29 16:39:21,493 - src.datasources.blogs.base_blog - INFO - OpenAI博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:39:21,494 - src.datasources.base.openai_blog - INFO - 从 openai_blog 获取了 0 条有效数据
+2025-11-29 16:39:21,494 - src.crawler - INFO - 插件 openai_blog: 获取 0 条，新增 0 条
+2025-11-29 16:39:22,462 - src.filters.filter_manager - INFO - 过滤完成: 1 -> 1 (0 个被过滤)
+2025-11-29 16:39:22,462 - src.datasources.blogs.base_blog - INFO - Anthropic博客过滤后: 1 -> 1 篇文章
+2025-11-29 16:39:22,462 - src.datasources.base.anthropic_blog - INFO - 从 anthropic_blog 获取了 1 条有效数据
+2025-11-29 16:39:22,463 - src.crawler - INFO - 插件 anthropic_blog: 获取 1 条，新增 0 条
+2025-11-29 16:39:55,944 - src.datasources.blogs.base_blog - ERROR - Google博客请求失败: HTTPSConnectionPool(host='ai.googleblog.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10d6c4e10>, 'Connection to ai.googleblog.com timed out. (connect timeout=30)'))
+2025-11-29 16:39:55,945 - src.datasources.blogs.base_blog - INFO - Google博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:39:55,946 - src.datasources.base.google_blog - INFO - 从 google_blog 获取了 0 条有效数据
+2025-11-29 16:39:55,946 - src.crawler - INFO - 插件 google_blog: 获取 0 条，新增 0 条
+2025-11-29 16:40:56,023 - src.datasources.blogs.base_blog - ERROR - Meta博客请求失败: HTTPSConnectionPool(host='ai.meta.com', port=443): Max retries exceeded with url: /blog (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10d6c51d0>, 'Connection to ai.meta.com timed out. (connect timeout=30)'))
+2025-11-29 16:40:56,024 - src.datasources.blogs.base_blog - INFO - Meta博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:40:56,025 - src.datasources.base.meta_blog - INFO - 从 meta_blog 获取了 0 条有效数据
+2025-11-29 16:40:56,025 - src.crawler - INFO - 插件 meta_blog: 获取 0 条，新增 0 条
+2025-11-29 16:40:57,889 - src.datasources.blogs.base_blog - INFO - Mistral博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:40:57,889 - src.datasources.base.mistral_blog - INFO - 从 mistral_blog 获取了 0 条有效数据
+2025-11-29 16:40:57,889 - src.crawler - INFO - 插件 mistral_blog: 获取 0 条，新增 0 条
+2025-11-29 16:41:29,996 - src.datasources.blogs.base_blog - ERROR - xAI博客请求失败: HTTPSConnectionPool(host='x.ai', port=443): Max retries exceeded with url: /news (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10d6c6490>, 'Connection to x.ai timed out. (connect timeout=30)'))
+2025-11-29 16:41:29,996 - src.datasources.blogs.base_blog - INFO - xAI博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:41:29,997 - src.datasources.base.xai_blog - INFO - 从 xai_blog 获取了 0 条有效数据
+2025-11-29 16:41:29,997 - src.crawler - INFO - 插件 xai_blog: 获取 0 条，新增 0 条
+2025-11-29 16:41:30,538 - src.datasources.blogs.base_blog - INFO - TechCrunch博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:41:30,538 - src.datasources.base.techcrunch_blog - INFO - 从 techcrunch_blog 获取了 0 条有效数据
+2025-11-29 16:41:30,538 - src.crawler - INFO - 插件 techcrunch_blog: 获取 0 条，新增 0 条
+2025-11-29 16:41:30,541 - src.crawler - INFO - 爬取完成: 总共 31 条，新增 0 条
+2025-11-29 16:42:28,093 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: github_trending
+2025-11-29 16:42:28,094 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: huggingface_models
+2025-11-29 16:42:28,096 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: openai_blog
+2025-11-29 16:42:28,097 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: anthropic_blog
+2025-11-29 16:42:28,097 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: google_blog
+2025-11-29 16:42:28,098 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: meta_blog
+2025-11-29 16:42:28,099 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: mistral_blog
+2025-11-29 16:42:28,100 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: xai_blog
+2025-11-29 16:42:28,101 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: techcrunch_ai
+2025-11-29 16:42:28,101 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: webwave_ai
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: github_trending
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: huggingface_models
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: openai_blog
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: anthropic_blog
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: google_blog
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: meta_blog
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: mistral_blog
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: xai_blog
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: techcrunch_ai
+2025-11-29 16:42:28,102 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:28,102 - src.datasources.plugin_manager - INFO - ✅ 启用插件: webwave_ai
+2025-11-29 16:42:28,102 - src.crawler - INFO - 开始爬取 10 个插件
+2025-11-29 16:42:48,956 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: github_trending
+2025-11-29 16:42:48,957 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: huggingface_models
+2025-11-29 16:42:48,959 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: openai_blog
+2025-11-29 16:42:48,960 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: anthropic_blog
+2025-11-29 16:42:48,960 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: google_blog
+2025-11-29 16:42:48,961 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: meta_blog
+2025-11-29 16:42:48,962 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: mistral_blog
+2025-11-29 16:42:48,963 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: xai_blog
+2025-11-29 16:42:48,963 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: techcrunch_ai
+2025-11-29 16:42:48,964 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: webwave_ai
+2025-11-29 16:42:48,964 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,964 - src.datasources.plugin_manager - INFO - ✅ 启用插件: github_trending
+2025-11-29 16:42:48,964 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,964 - src.datasources.plugin_manager - INFO - ✅ 启用插件: huggingface_models
+2025-11-29 16:42:48,964 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,964 - src.datasources.plugin_manager - INFO - ✅ 启用插件: openai_blog
+2025-11-29 16:42:48,964 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,964 - src.datasources.plugin_manager - INFO - ✅ 启用插件: anthropic_blog
+2025-11-29 16:42:48,964 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,964 - src.datasources.plugin_manager - INFO - ✅ 启用插件: google_blog
+2025-11-29 16:42:48,965 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,965 - src.datasources.plugin_manager - INFO - ✅ 启用插件: meta_blog
+2025-11-29 16:42:48,965 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,965 - src.datasources.plugin_manager - INFO - ✅ 启用插件: mistral_blog
+2025-11-29 16:42:48,965 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,965 - src.datasources.plugin_manager - INFO - ✅ 启用插件: xai_blog
+2025-11-29 16:42:48,965 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,965 - src.datasources.plugin_manager - INFO - ✅ 启用插件: techcrunch_ai
+2025-11-29 16:42:48,965 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 16:42:48,965 - src.datasources.plugin_manager - INFO - ✅ 启用插件: webwave_ai
+2025-11-29 16:42:48,965 - src.crawler - INFO - 开始爬取 10 个插件
+2025-11-29 16:42:51,093 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python]: 获取 17 个项目
+2025-11-29 16:42:53,386 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript]: 获取 15 个项目
+2025-11-29 16:42:56,237 - src.datasources.github_trending.plugin - INFO - GitHub Trending [rust]: 获取 21 个项目
+2025-11-29 16:42:58,794 - src.datasources.github_trending.plugin - INFO - GitHub Trending [typescript]: 获取 17 个项目
+2025-11-29 16:42:58,795 - src.filters.filter_manager - INFO - 过滤完成: 70 -> 30 (40 个被过滤)
+2025-11-29 16:42:58,795 - src.datasources.github_trending.plugin - INFO - 过滤后: 70 -> 30 个项目
+2025-11-29 16:42:58,795 - src.datasources.base.github_trending - INFO - 从 github_trending 获取了 30 条有效数据
+2025-11-29 16:42:58,819 - src.crawler - INFO - 插件 github_trending: 获取 30 条，新增 0 条
+2025-11-29 16:42:58,819 - src.datasources.huggingface_models.plugin - INFO - 请求HuggingFace API: https://huggingface.co/api/models?limit=30&sort=lastModified&direction=-1&full=true&filter=text-generation%2Cimage-classification%2Ctext-classification%2Cquestion-answering%2Ctranslation%2Csummarization%2Cfill-mask%2Ctoken-classification%2Csentence-similarity%2Cfeature-extraction&downloads=gte%3A100
+2025-11-29 16:43:31,542 - src.datasources.huggingface_models.plugin - ERROR - HuggingFace API请求失败: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models?limit=30&sort=lastModified&direction=-1&full=true&filter=text-generation%2Cimage-classification%2Ctext-classification%2Cquestion-answering%2Ctranslation%2Csummarization%2Cfill-mask%2Ctoken-classification%2Csentence-similarity%2Cfeature-extraction&downloads=gte%3A100 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x109ae3ed0>, 'Connection to huggingface.co timed out. (connect timeout=30)'))
+2025-11-29 16:43:31,542 - src.datasources.huggingface_models.plugin - INFO - HuggingFace过滤后: 0 -> 0 个模型
+2025-11-29 16:43:31,542 - src.datasources.base.huggingface_models - INFO - 从 huggingface_models 获取了 0 条有效数据
+2025-11-29 16:43:31,543 - src.crawler - INFO - 插件 huggingface_models: 获取 0 条，新增 0 条
+2025-11-29 16:43:34,856 - src.datasources.blogs.base_blog - ERROR - OpenAI博客请求失败: 403 Client Error: Forbidden for url: https://openai.com/blog
+2025-11-29 16:43:34,858 - src.datasources.blogs.base_blog - INFO - OpenAI博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:43:34,858 - src.datasources.base.openai_blog - INFO - 从 openai_blog 获取了 0 条有效数据
+2025-11-29 16:43:34,858 - src.crawler - INFO - 插件 openai_blog: 获取 0 条，新增 0 条
+2025-11-29 16:43:35,578 - src.filters.filter_manager - INFO - 过滤完成: 1 -> 1 (0 个被过滤)
+2025-11-29 16:43:35,578 - src.datasources.blogs.base_blog - INFO - Anthropic博客过滤后: 1 -> 1 篇文章
+2025-11-29 16:43:35,578 - src.datasources.base.anthropic_blog - INFO - 从 anthropic_blog 获取了 1 条有效数据
+2025-11-29 16:43:35,581 - src.crawler - INFO - 插件 anthropic_blog: 获取 1 条，新增 0 条
+2025-11-29 16:44:06,140 - src.datasources.blogs.base_blog - ERROR - Google博客请求失败: HTTPSConnectionPool(host='ai.googleblog.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x109ae3b10>, 'Connection to ai.googleblog.com timed out. (connect timeout=30)'))
+2025-11-29 16:44:06,140 - src.datasources.blogs.base_blog - INFO - Google博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:44:06,141 - src.datasources.base.google_blog - INFO - 从 google_blog 获取了 0 条有效数据
+2025-11-29 16:44:06,141 - src.crawler - INFO - 插件 google_blog: 获取 0 条，新增 0 条
+2025-11-29 16:45:06,208 - src.datasources.blogs.base_blog - ERROR - Meta博客请求失败: HTTPSConnectionPool(host='ai.meta.com', port=443): Max retries exceeded with url: /blog (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10da202d0>, 'Connection to ai.meta.com timed out. (connect timeout=30)'))
+2025-11-29 16:45:06,208 - src.datasources.blogs.base_blog - INFO - Meta博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:45:06,208 - src.datasources.base.meta_blog - INFO - 从 meta_blog 获取了 0 条有效数据
+2025-11-29 16:45:06,208 - src.crawler - INFO - 插件 meta_blog: 获取 0 条，新增 0 条
+2025-11-29 16:45:07,562 - src.datasources.blogs.base_blog - INFO - Mistral博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:45:07,562 - src.datasources.base.mistral_blog - INFO - 从 mistral_blog 获取了 0 条有效数据
+2025-11-29 16:45:07,562 - src.crawler - INFO - 插件 mistral_blog: 获取 0 条，新增 0 条
+2025-11-29 16:46:07,626 - src.datasources.blogs.base_blog - ERROR - xAI博客请求失败: HTTPSConnectionPool(host='x.ai', port=443): Max retries exceeded with url: /news (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x109ae3b10>, 'Connection to x.ai timed out. (connect timeout=30)'))
+2025-11-29 16:46:07,628 - src.datasources.blogs.base_blog - INFO - xAI博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:46:07,628 - src.datasources.base.xai_blog - INFO - 从 xai_blog 获取了 0 条有效数据
+2025-11-29 16:46:07,629 - src.crawler - INFO - 插件 xai_blog: 获取 0 条，新增 0 条
+2025-11-29 16:46:10,948 - src.datasources.blogs.base_blog - INFO - TechCrunch博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:46:10,948 - src.datasources.base.techcrunch_blog - INFO - 从 techcrunch_blog 获取了 0 条有效数据
+2025-11-29 16:46:10,948 - src.crawler - INFO - 插件 techcrunch_blog: 获取 0 条，新增 0 条
+2025-11-29 16:46:40,987 - src.datasources.blogs.base_blog - ERROR - WebWave博客请求失败: HTTPSConnectionPool(host='webwave.me', port=443): Max retries exceeded with url: /blog-ai (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x10da21810>: Failed to resolve 'webwave.me' ([Errno 8] nodename nor servname provided, or not known)"))
+2025-11-29 16:46:40,988 - src.datasources.blogs.base_blog - INFO - WebWave博客过滤后: 0 -> 0 篇文章
+2025-11-29 16:46:40,988 - src.datasources.base.webwave_blog - INFO - 从 webwave_blog 获取了 0 条有效数据
+2025-11-29 16:46:40,988 - src.crawler - INFO - 插件 webwave_blog: 获取 0 条，新增 0 条
+2025-11-29 16:46:40,991 - src.crawler - INFO - 爬取完成: 总共 31 条，新增 0 条
+2025-11-29 16:46:41,013 - src.web.generator - INFO - 首页生成完成: /Users/xiaochu.yh/code/raywill/newsradar/static/index.html
+2025-11-29 16:46:41,018 - src.web.generator - INFO - 历史页面生成完成: 2025-11-29.html
+2025-11-29 16:46:41,019 - src.web.generator - INFO - 所有页面生成完成
+2025-11-29 17:50:22,062 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: github_trending
+2025-11-29 17:50:22,064 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: huggingface_models
+2025-11-29 17:50:22,065 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: openai_blog
+2025-11-29 17:50:22,066 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: anthropic_blog
+2025-11-29 17:50:22,067 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: google_blog
+2025-11-29 17:50:22,067 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: meta_blog
+2025-11-29 17:50:22,068 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: mistral_blog
+2025-11-29 17:50:22,069 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: xai_blog
+2025-11-29 17:50:22,070 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: techcrunch_ai
+2025-11-29 17:50:22,070 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: webwave_ai
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: github_trending
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: huggingface_models
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: openai_blog
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: anthropic_blog
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: google_blog
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: meta_blog
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: mistral_blog
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: xai_blog
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: techcrunch_ai
+2025-11-29 17:50:22,071 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 17:50:22,071 - src.datasources.plugin_manager - INFO - ✅ 启用插件: webwave_ai
+2025-11-29 17:50:22,071 - src.crawler - INFO - 开始爬取 10 个插件
+2025-11-29 17:50:26,783 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python]: 获取 17 个项目
+2025-11-29 17:50:30,162 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript]: 获取 15 个项目
+2025-11-29 17:50:33,619 - src.datasources.github_trending.plugin - INFO - GitHub Trending [rust]: 获取 21 个项目
+2025-11-29 17:50:37,157 - src.datasources.github_trending.plugin - INFO - GitHub Trending [typescript]: 获取 17 个项目
+2025-11-29 17:50:37,159 - src.filters.filter_manager - INFO - 过滤完成: 70 -> 30 (40 个被过滤)
+2025-11-29 17:50:37,159 - src.datasources.github_trending.plugin - INFO - 过滤后: 70 -> 30 个项目
+2025-11-29 17:50:37,159 - src.datasources.base.github_trending - INFO - 从 github_trending 获取了 30 条有效数据
+2025-11-29 17:50:37,186 - src.crawler - INFO - 插件 github_trending: 获取 30 条，新增 30 条
+2025-11-29 17:50:37,186 - src.datasources.huggingface_models.plugin - INFO - 请求HuggingFace API: https://huggingface.co/api/models?limit=30&sort=lastModified&direction=-1&full=true&search=ai&downloads=gte%3A100
+2025-11-29 17:51:09,353 - src.datasources.huggingface_models.plugin - ERROR - HuggingFace API请求失败: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models?limit=30&sort=lastModified&direction=-1&full=true&search=ai&downloads=gte%3A100 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x104fae490>, 'Connection to huggingface.co timed out. (connect timeout=30)'))
+2025-11-29 17:51:09,354 - src.datasources.huggingface_models.plugin - INFO - HuggingFace过滤后: 0 -> 0 个模型
+2025-11-29 17:51:09,354 - src.datasources.base.huggingface_models - INFO - 从 huggingface_models 获取了 0 条有效数据
+2025-11-29 17:51:09,354 - src.crawler - INFO - 插件 huggingface_models: 获取 0 条，新增 0 条
+2025-11-29 17:51:10,562 - src.datasources.blogs.base_blog - INFO - OpenAI博客过滤后: 0 -> 0 篇文章
+2025-11-29 17:51:10,562 - src.datasources.base.openai_blog - INFO - 从 openai_blog 获取了 0 条有效数据
+2025-11-29 17:51:10,562 - src.crawler - INFO - 插件 openai_blog: 获取 0 条，新增 0 条
+2025-11-29 17:51:11,578 - src.filters.filter_manager - INFO - 过滤完成: 1 -> 1 (0 个被过滤)
+2025-11-29 17:51:11,578 - src.datasources.blogs.base_blog - INFO - Anthropic博客过滤后: 1 -> 1 篇文章
+2025-11-29 17:51:11,578 - src.datasources.base.anthropic_blog - INFO - 从 anthropic_blog 获取了 1 条有效数据
+2025-11-29 17:51:11,581 - src.crawler - INFO - 插件 anthropic_blog: 获取 1 条，新增 1 条
+2025-11-29 17:51:42,033 - src.datasources.blogs.base_blog - ERROR - Google博客请求失败: HTTPSConnectionPool(host='ai.googleblog.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x105a63390>, 'Connection to ai.googleblog.com timed out. (connect timeout=30)'))
+2025-11-29 17:51:42,034 - src.datasources.blogs.base_blog - INFO - Google博客过滤后: 0 -> 0 篇文章
+2025-11-29 17:51:42,034 - src.datasources.base.google_blog - INFO - 从 google_blog 获取了 0 条有效数据
+2025-11-29 17:51:42,034 - src.crawler - INFO - 插件 google_blog: 获取 0 条，新增 0 条
+2025-11-29 17:52:42,341 - src.datasources.blogs.base_blog - ERROR - Meta博客请求失败: HTTPSConnectionPool(host='ai.meta.com', port=443): Max retries exceeded with url: /blog (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x105a63890>, 'Connection to ai.meta.com timed out. (connect timeout=30)'))
+2025-11-29 17:52:42,343 - src.datasources.blogs.base_blog - INFO - Meta博客过滤后: 0 -> 0 篇文章
+2025-11-29 17:52:42,343 - src.datasources.base.meta_blog - INFO - 从 meta_blog 获取了 0 条有效数据
+2025-11-29 17:52:42,343 - src.crawler - INFO - 插件 meta_blog: 获取 0 条，新增 0 条
+2025-11-29 17:52:47,970 - src.datasources.blogs.base_blog - INFO - Mistral博客过滤后: 0 -> 0 篇文章
+2025-11-29 17:52:47,970 - src.datasources.base.mistral_blog - INFO - 从 mistral_blog 获取了 0 条有效数据
+2025-11-29 17:52:47,971 - src.crawler - INFO - 插件 mistral_blog: 获取 0 条，新增 0 条
+2025-11-29 17:53:48,057 - src.datasources.blogs.base_blog - ERROR - xAI博客请求失败: HTTPSConnectionPool(host='x.ai', port=443): Max retries exceeded with url: /news (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x105a63890>, 'Connection to x.ai timed out. (connect timeout=30)'))
+2025-11-29 17:53:48,058 - src.datasources.blogs.base_blog - INFO - xAI博客过滤后: 0 -> 0 篇文章
+2025-11-29 17:53:48,058 - src.datasources.base.xai_blog - INFO - 从 xai_blog 获取了 0 条有效数据
+2025-11-29 17:53:48,059 - src.crawler - INFO - 插件 xai_blog: 获取 0 条，新增 0 条
+2025-11-29 17:53:48,842 - src.datasources.blogs.base_blog - INFO - TechCrunch博客过滤后: 0 -> 0 篇文章
+2025-11-29 17:53:48,843 - src.datasources.base.techcrunch_blog - INFO - 从 techcrunch_blog 获取了 0 条有效数据
+2025-11-29 17:53:48,843 - src.crawler - INFO - 插件 techcrunch_blog: 获取 0 条，新增 0 条
+2025-11-29 17:54:26,759 - src.datasources.blogs.base_blog - ERROR - WebWave博客请求失败: HTTPSConnectionPool(host='webwave.me', port=443): Max retries exceeded with url: /blog-ai (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10684c7d0>, 'Connection to webwave.me timed out. (connect timeout=30)'))
+2025-11-29 17:54:26,760 - src.datasources.blogs.base_blog - INFO - WebWave博客过滤后: 0 -> 0 篇文章
+2025-11-29 17:54:26,760 - src.datasources.base.webwave_blog - INFO - 从 webwave_blog 获取了 0 条有效数据
+2025-11-29 17:54:26,760 - src.crawler - INFO - 插件 webwave_blog: 获取 0 条，新增 0 条
+2025-11-29 17:54:26,764 - src.crawler - INFO - 爬取完成: 总共 31 条，新增 31 条
+2025-11-29 17:54:26,778 - src.web.generator - INFO - 首页生成完成: /Users/xiaochu.yh/code/raywill/newsradar/static/index.html
+2025-11-29 17:54:26,782 - src.web.generator - INFO - 历史页面生成完成: 2025-11-29.html
+2025-11-29 17:54:26,785 - src.web.generator - INFO - 所有页面生成完成
+2025-11-29 18:01:22,328 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: github_trending
+2025-11-29 18:01:22,329 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: huggingface_models
+2025-11-29 18:01:22,331 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: anthropic_blog
+2025-11-29 18:01:22,332 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: google_blog
+2025-11-29 18:01:22,332 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: techcrunch_ai
+2025-11-29 18:01:22,333 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: webwave_ai
+2025-11-29 18:01:22,333 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:01:22,333 - src.datasources.plugin_manager - INFO - ✅ 启用插件: github_trending
+2025-11-29 18:01:22,333 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:01:22,334 - src.datasources.plugin_manager - INFO - ✅ 启用插件: huggingface_models
+2025-11-29 18:01:22,334 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:01:22,334 - src.datasources.plugin_manager - INFO - ✅ 启用插件: anthropic_blog
+2025-11-29 18:01:22,334 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:01:22,334 - src.datasources.plugin_manager - INFO - ✅ 启用插件: google_blog
+2025-11-29 18:01:22,334 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:01:22,334 - src.datasources.plugin_manager - INFO - ✅ 启用插件: techcrunch_ai
+2025-11-29 18:01:22,334 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:01:22,334 - src.datasources.plugin_manager - INFO - ✅ 启用插件: webwave_ai
+2025-11-29 18:01:22,334 - src.crawler - INFO - 开始爬取 6 个插件
+2025-11-29 18:01:22,334 - src.datasources.github_trending.plugin - INFO - 访问GitHub Trending URL: https://github.com/trending/python?since=daily
+2025-11-29 18:01:24,989 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python] 响应状态: 200
+2025-11-29 18:01:25,073 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python] 从 https://github.com/trending/python?since=daily 获取 17 个项目
+2025-11-29 18:01:25,074 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python]: 获取 17 个项目
+2025-11-29 18:01:25,074 - src.datasources.github_trending.plugin - INFO - 访问GitHub Trending URL: https://github.com/trending/javascript?since=daily
+2025-11-29 18:01:26,637 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript] 响应状态: 200
+2025-11-29 18:01:26,715 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript] 从 https://github.com/trending/javascript?since=daily 获取 15 个项目
+2025-11-29 18:01:26,715 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript]: 获取 15 个项目
+2025-11-29 18:01:26,715 - src.datasources.github_trending.plugin - INFO - 访问GitHub Trending URL: https://github.com/trending/rust?since=daily
+2025-11-29 18:02:30,287 - src.datasources.huggingface_models.plugin - ERROR - HuggingFace API 访问 https://huggingface.co/api/models?limit=30&sort=lastModified&direction=-1&full=true&search=ai&downloads=gte%3A100 失败: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models?limit=30&sort=lastModified&direction=-1&full=true&search=ai&downloads=gte%3A100 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x1137896d0>, 'Connection to huggingface.co timed out. (connect timeout=30)'))
+2025-11-29 18:02:30,287 - src.datasources.huggingface_models.plugin - INFO - HuggingFace过滤后: 0 -> 0 个模型
+2025-11-29 18:02:30,287 - src.datasources.base.huggingface_models - INFO - 从 huggingface_models 获取了 0 条有效数据
+2025-11-29 18:02:30,287 - src.crawler - INFO - 插件 huggingface_models: 获取 0 条，新增 0 条
+2025-11-29 18:02:30,287 - src.datasources.blogs.base_blog - INFO - 访问Anthropic博客: https://www.anthropic.com/news
+2025-11-29 18:02:31,269 - src.datasources.blogs.base_blog - INFO - Anthropic博客 响应状态: 200
+2025-11-29 18:02:31,294 - src.datasources.blogs.base_blog - INFO - Anthropic博客 从 https://www.anthropic.com/news 获取 1 篇文章
+2025-11-29 18:02:31,294 - src.filters.filter_manager - INFO - 过滤完成: 1 -> 1 (0 个被过滤)
+2025-11-29 18:02:31,294 - src.datasources.blogs.base_blog - INFO - Anthropic博客过滤后: 1 -> 1 篇文章
+2025-11-29 18:02:31,294 - src.datasources.base.anthropic_blog - INFO - 从 anthropic_blog 获取了 1 条有效数据
+2025-11-29 18:02:31,298 - src.crawler - INFO - 插件 anthropic_blog: 获取 1 条，新增 0 条
+2025-11-29 18:02:31,299 - src.datasources.blogs.base_blog - INFO - 访问Google博客: https://ai.googleblog.com
+2025-11-29 18:02:51,688 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: github_trending
+2025-11-29 18:02:51,692 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: huggingface_models
+2025-11-29 18:02:51,698 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: anthropic_blog
+2025-11-29 18:02:51,699 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: google_blog
+2025-11-29 18:02:51,699 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: techcrunch_ai
+2025-11-29 18:02:51,700 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: webwave_ai
+2025-11-29 18:02:51,700 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:02:51,700 - src.datasources.plugin_manager - INFO - ✅ 启用插件: github_trending
+2025-11-29 18:02:51,700 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:02:51,700 - src.datasources.plugin_manager - INFO - ✅ 启用插件: huggingface_models
+2025-11-29 18:02:51,700 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:02:51,700 - src.datasources.plugin_manager - INFO - ✅ 启用插件: anthropic_blog
+2025-11-29 18:02:51,700 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:02:51,700 - src.datasources.plugin_manager - INFO - ✅ 启用插件: google_blog
+2025-11-29 18:02:51,700 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:02:51,700 - src.datasources.plugin_manager - INFO - ✅ 启用插件: techcrunch_ai
+2025-11-29 18:02:51,700 - src.filters.filter_manager - INFO - 添加过滤器: ai_content
+2025-11-29 18:02:51,700 - src.datasources.plugin_manager - INFO - ✅ 启用插件: webwave_ai
+2025-11-29 18:02:51,700 - src.crawler - INFO - 开始爬取 6 个插件
+2025-11-29 18:02:51,700 - src.datasources.github_trending.plugin - INFO - 访问GitHub Trending URL: https://github.com/trending/python?since=daily
+2025-11-29 18:02:54,142 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python] 响应状态: 200
+2025-11-29 18:02:54,202 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python] 从 https://github.com/trending/python?since=daily 获取 17 个项目
+2025-11-29 18:02:54,202 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python]: 获取 17 个项目
+2025-11-29 18:02:54,202 - src.datasources.github_trending.plugin - INFO - 访问GitHub Trending URL: https://github.com/trending/javascript?since=daily
+2025-11-29 18:02:55,587 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript] 响应状态: 200
+2025-11-29 18:02:55,646 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript] 从 https://github.com/trending/javascript?since=daily 获取 15 个项目
+2025-11-29 18:02:55,646 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript]: 获取 15 个项目
+2025-11-29 18:02:55,646 - src.datasources.github_trending.plugin - INFO - 访问GitHub Trending URL: https://github.com/trending/rust?since=daily
+2025-11-29 18:02:57,308 - src.datasources.github_trending.plugin - INFO - GitHub Trending [rust] 响应状态: 200
+2025-11-29 18:02:57,382 - src.datasources.github_trending.plugin - INFO - GitHub Trending [rust] 从 https://github.com/trending/rust?since=daily 获取 21 个项目
+2025-11-29 18:02:57,382 - src.datasources.github_trending.plugin - INFO - GitHub Trending [rust]: 获取 21 个项目
+2025-11-29 18:02:57,382 - src.datasources.github_trending.plugin - INFO - 访问GitHub Trending URL: https://github.com/trending/typescript?since=daily
+2025-11-29 18:02:58,974 - src.datasources.github_trending.plugin - INFO - GitHub Trending [typescript] 响应状态: 200
+2025-11-29 18:02:59,053 - src.datasources.github_trending.plugin - INFO - GitHub Trending [typescript] 从 https://github.com/trending/typescript?since=daily 获取 17 个项目
+2025-11-29 18:02:59,053 - src.datasources.github_trending.plugin - INFO - GitHub Trending [typescript]: 获取 17 个项目
+2025-11-29 18:02:59,054 - src.filters.filter_manager - INFO - 过滤完成: 70 -> 30 (40 个被过滤)
+2025-11-29 18:02:59,054 - src.datasources.github_trending.plugin - INFO - 过滤后: 70 -> 30 个项目
+2025-11-29 18:02:59,054 - src.datasources.base.github_trending - INFO - 从 github_trending 获取了 30 条有效数据
+2025-11-29 18:02:59,079 - src.crawler - INFO - 插件 github_trending: 获取 30 条，新增 0 条
+2025-11-29 18:02:59,079 - src.datasources.huggingface_models.plugin - INFO - 请求HuggingFace API: https://huggingface.co/api/models?limit=30&sort=lastModified&direction=-1&full=true&search=ai&downloads=gte%3A100
+2025-11-29 18:02:59,079 - src.datasources.huggingface_models.plugin - INFO - 访问HuggingFace API: https://huggingface.co/api/models?limit=30&sort=lastModified&direction=-1&full=true&search=ai&downloads=gte%3A100
+2025-11-29 18:03:59,086 - src.datasources.huggingface_models.plugin - ERROR - HuggingFace API 访问 https://huggingface.co/api/models?limit=30&sort=lastModified&direction=-1&full=true&search=ai&downloads=gte%3A100 失败: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models?limit=30&sort=lastModified&direction=-1&full=true&search=ai&downloads=gte%3A100 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10c2a8910>, 'Connection to huggingface.co timed out. (connect timeout=30)'))
+2025-11-29 18:03:59,087 - src.datasources.huggingface_models.plugin - INFO - HuggingFace过滤后: 0 -> 0 个模型
+2025-11-29 18:03:59,087 - src.datasources.base.huggingface_models - INFO - 从 huggingface_models 获取了 0 条有效数据
+2025-11-29 18:03:59,087 - src.crawler - INFO - 插件 huggingface_models: 获取 0 条，新增 0 条
+2025-11-29 18:03:59,087 - src.datasources.blogs.base_blog - INFO - 访问Anthropic博客: https://www.anthropic.com/news
+2025-11-29 18:03:59,849 - src.datasources.blogs.base_blog - INFO - Anthropic博客 响应状态: 200
+2025-11-29 18:03:59,872 - src.datasources.blogs.base_blog - INFO - Anthropic博客 从 https://www.anthropic.com/news 获取 1 篇文章
+2025-11-29 18:03:59,872 - src.filters.filter_manager - INFO - 过滤完成: 1 -> 1 (0 个被过滤)
+2025-11-29 18:03:59,872 - src.datasources.blogs.base_blog - INFO - Anthropic博客过滤后: 1 -> 1 篇文章
+2025-11-29 18:03:59,872 - src.datasources.base.anthropic_blog - INFO - 从 anthropic_blog 获取了 1 条有效数据
+2025-11-29 18:03:59,876 - src.crawler - INFO - 插件 anthropic_blog: 获取 1 条，新增 0 条
+2025-11-29 18:03:59,876 - src.datasources.blogs.base_blog - INFO - 访问Google博客: https://ai.googleblog.com
+2025-11-29 18:04:30,152 - src.datasources.blogs.base_blog - ERROR - Google博客 访问 https://ai.googleblog.com 失败: HTTPSConnectionPool(host='ai.googleblog.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10c2a8910>, 'Connection to ai.googleblog.com timed out. (connect timeout=30)'))
+2025-11-29 18:04:30,152 - src.datasources.blogs.base_blog - INFO - Google博客过滤后: 0 -> 0 篇文章
+2025-11-29 18:04:30,152 - src.datasources.base.google_blog - INFO - 从 google_blog 获取了 0 条有效数据
+2025-11-29 18:04:30,152 - src.crawler - INFO - 插件 google_blog: 获取 0 条，新增 0 条
+2025-11-29 18:04:30,153 - src.datasources.blogs.base_blog - INFO - 访问TechCrunch博客: https://techcrunch.com/category/artificial-intelligence/
+2025-11-29 18:04:31,161 - src.datasources.blogs.base_blog - INFO - TechCrunch博客 响应状态: 200
+2025-11-29 18:04:31,199 - src.datasources.blogs.base_blog - INFO - TechCrunch博客 从 https://techcrunch.com/category/artificial-intelligence/ 获取 0 篇文章
+2025-11-29 18:04:31,199 - src.datasources.blogs.base_blog - INFO - TechCrunch博客过滤后: 0 -> 0 篇文章
+2025-11-29 18:04:31,199 - src.datasources.base.techcrunch_blog - INFO - 从 techcrunch_blog 获取了 0 条有效数据
+2025-11-29 18:04:31,200 - src.crawler - INFO - 插件 techcrunch_blog: 获取 0 条，新增 0 条
+2025-11-29 18:04:31,200 - src.datasources.blogs.base_blog - INFO - 访问WebWave博客: https://webwave.me/blog-ai
+2025-11-29 18:05:01,552 - src.datasources.blogs.base_blog - ERROR - WebWave博客 访问 https://webwave.me/blog-ai 失败: HTTPSConnectionPool(host='webwave.me', port=443): Max retries exceeded with url: /blog-ai (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x10c2a9d10>, 'Connection to webwave.me timed out. (connect timeout=30)'))
+2025-11-29 18:05:01,553 - src.datasources.blogs.base_blog - INFO - WebWave博客过滤后: 0 -> 0 篇文章
+2025-11-29 18:05:01,553 - src.datasources.base.webwave_blog - INFO - 从 webwave_blog 获取了 0 条有效数据
+2025-11-29 18:05:01,553 - src.crawler - INFO - 插件 webwave_blog: 获取 0 条，新增 0 条
+2025-11-29 18:05:01,559 - src.crawler - INFO - 爬取完成: 总共 31 条，新增 0 条
+2025-11-29 18:05:01,582 - src.web.generator - INFO - 首页生成完成: /Users/xiaochu.yh/code/raywill/newsradar/static/index.html
+2025-11-29 18:05:01,589 - src.web.generator - INFO - 历史页面生成完成: 2025-11-29.html
+2025-11-29 18:05:01,591 - src.web.generator - INFO - 所有页面生成完成

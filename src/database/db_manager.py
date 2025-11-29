@@ -38,25 +38,20 @@ class DatabaseManager:
         """插入新项目，如果已存在则跳过"""
         try:
             with self.get_connection() as conn:
-                # 插入数据（简化版本）
+                # 插入数据（新结构）
                 conn.execute("""
                     INSERT OR IGNORE INTO items (
                         title, description, url, source, content_type,
-                        language, stars, forks, author, tags, published_at, is_ai_related
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        published_at, metadata
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
                 """, (
                     item.get('title'),
                     item.get('description'),
                     item.get('url'),
                     item.get('source', 'unknown'),
-                    item.get('content_type', 'repository'),
-                    item.get('language'),
-                    item.get('stars', 0),
-                    item.get('forks', 0),
-                    item.get('author'),
-                    json.dumps(item.get('tags', [])),
+                    item.get('content_type', 'item'),
                     item.get('published_at'),
-                    item.get('is_ai_related', True)
+                    json.dumps(item.get('metadata', {}))
                 ))
                 conn.commit()
                 return conn.total_changes > 0
@@ -76,7 +71,7 @@ class DatabaseManager:
             items = []
             for row in cursor.fetchall():
                 item = dict(row)
-                item['tags'] = json.loads(item['tags'] or '[]')
+                item['metadata'] = json.loads(item['metadata'] or '{}')
                 items.append(item)
             return items
     
@@ -92,7 +87,7 @@ class DatabaseManager:
             items = []
             for row in cursor.fetchall():
                 item = dict(row)
-                item['tags'] = json.loads(item['tags'] or '[]')
+                item['metadata'] = json.loads(item['metadata'] or '{}')
                 items.append(item)
             return items
     

@@ -41,9 +41,24 @@ class WebGenerator:
             recent_items = self.db.get_recent_items(limit=100)
             daily_stats = self.db.get_daily_stats()
             
+            # 按source分组渲染
+            items_by_source = {}
+            for item in recent_items:
+                source = item['source']
+                if source not in items_by_source:
+                    items_by_source[source] = []
+                items_by_source[source].append(item)
+            
+            # 为每个source生成渲染内容
+            rendered_content = {}
+            for source, items in items_by_source.items():
+                rendered_content[source] = self._render_items_by_source(source, items)
+            
             template = self.jinja_env.get_template('index.html')
             html = template.render(
                 items=recent_items,
+                items_by_source=items_by_source,
+                rendered_content=rendered_content,
                 stats=daily_stats,
                 last_updated=datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
                 total_items=len(recent_items)
@@ -57,6 +72,16 @@ class WebGenerator:
             
         except Exception as e:
             logger.error(f"生成首页失败: {e}")
+    
+    def _render_items_by_source(self, source: str, items: List[Dict[str, Any]]) -> str:
+        """按source渲染项目"""
+        if not items:
+            return ""
+        
+        # 使用默认渲染器渲染
+        from src.datasources.renderer import DefaultRenderer
+        renderer = DefaultRenderer()
+        return renderer.render_list(items)
     
     def generate_history_pages(self, days_back: int = 7):
         """生成历史页面"""

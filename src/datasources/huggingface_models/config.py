@@ -9,12 +9,11 @@ DEFAULT_CONFIG = {
     'timeout': 30,
     'user_agent': 'AI-Radar-Bot/1.0',
     'enable_ai_filter': True,  # 是否启用AI内容过滤（模型通常都与AI相关）
-    'model_types': ['text-generation', 'image-classification', 'text-classification', 
-                   'question-answering', 'translation', 'summarization', 'fill-mask',
-                   'token-classification', 'sentence-similarity', 'feature-extraction'],
+    'model_types': ['text-generation', 'image-classification', 'text-classification'],  # 主要关注的模型类型
     'min_downloads': 100,  # 最小下载量
     'sort_by': 'lastModified',  # lastModified, downloads, likes
-    'direction': -1  # -1 表示降序，1 表示升序
+    'direction': -1,  # -1 表示降序，1 表示升序
+    'search': 'ai'  # 搜索关键词，支持模糊匹配
 }
 
 # HuggingFace API配置

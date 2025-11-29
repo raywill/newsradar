@@ -29,35 +29,14 @@
 
 <h2>最新发现 ({{ total_items }} 项)</h2>
 
-{% for item in items %}
-<div class="item">
-    <h3>
-        <a href="{{ item.url }}" target="_blank">{{ item.title }}</a>
-        {% if item.is_ai_related %}
-        <span class="ai-badge">AI</span>
-        {% endif %}
-    </h3>
-    
-    {% if item.description %}
-    <p>{{ item.description }}</p>
-    {% endif %}
-    
-    <div class="meta">
-        {% if item.author %}作者: {{ item.author }} | {% endif %}
-        {% if item.language %}语言: {{ item.language }} | {% endif %}
-        {% if item.stars %}⭐ {{ item.stars }} | {% endif %}
-        {% if item.forks %}🍴 {{ item.forks }} | {% endif %}
-        来源: {{ item.source_name }} | 
-        发现时间: {{ item.discovered_at[:10] }}
-    </div>
-    
-    {% if item.tags %}
-    <div class="tags">
-        {% for tag in item.tags %}
-        <span class="tag">{{ tag }}</span>
-        {% endfor %}
-    </div>
-    {% endif %}
+{% for source, items in items_by_source.items() %}
+<div class="source-section">
+    <h3>{{ source.replace('_', ' ').title() }}</h3>
+    {{ rendered_content[source]|safe }}
 </div>
 {% endfor %}
+
+{% if not items_by_source %}
+<p>暂无数据</p>
+{% endif %}
 {% endblock %}

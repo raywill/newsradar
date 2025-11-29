@@ -24,13 +24,25 @@ class PluginManager:
     
     def register_builtin_plugins(self):
         """注册内置插件"""
-        try:
-            # 注册GitHub Trending插件
-            from .github_trending.plugin import GitHubTrendingPlugin
-            self.plugins['github_trending'] = GitHubTrendingPlugin
-            logger.info("✅ 已注册内置插件: github_trending")
-        except ImportError as e:
-            logger.warning(f"❌ 无法注册GitHub插件: {e}")
+        # 注册数据源插件
+        plugins_to_register = [
+            ('github_trending', '.github_trending.plugin', 'GitHubTrendingPlugin'),
+            ('huggingface_models', '.huggingface_models.plugin', 'HuggingFaceModelsPlugin'),
+        # 注册博客插件
+        ('anthropic_blog', '.blogs.anthropic_blog.plugin', 'AnthropicBlogPlugin'),
+        ('techcrunch_ai', '.blogs.techcrunch_ai.plugin', 'TechCrunchAIPlugin'),
+        ('huggingface_blog', '.blogs.huggingface_blog.plugin', 'HuggingFaceBlogPlugin'),
+        ]
+        
+        for plugin_name, module_path, class_name in plugins_to_register:
+            try:
+                # 动态导入插件
+                module = __import__(f'src.datasources{module_path}', fromlist=[class_name])
+                plugin_class = getattr(module, class_name)
+                self.plugins[plugin_name] = plugin_class
+                logger.info(f"✅ 已注册内置插件: {plugin_name}")
+            except ImportError as e:
+                logger.warning(f"❌ 无法注册{plugin_name}插件: {e}")
     
     def register_plugin(self, name: str, plugin_class: Type[BaseDataSource]):
         """手动注册插件"""
@@ -73,10 +85,19 @@ class PluginManager:
         """列出所有可用插件"""
         plugins_info = []
         for name, plugin_class in self.plugins.items():
-            plugins_info.append({
-                'name': name,
-                'version': '1.0.0',
-                'description': f'{name} 数据源插件',
-                'enabled': True
-            })
+            try:
+                info = plugin_class().get_info()
+                plugins_info.append({
+                    'name': name,
+                    'version': info.get('version', '1.0.0'),
+                    'description': info.get('description', f'{name} 数据源插件'),
+                    'enabled': True
+                })
+            except Exception:
+                plugins_info.append({
+                    'name': name,
+                    'version': '1.0.0',
+                    'description': f'{name} 数据源插件',
+                    'enabled': True
+                })
         return plugins_info

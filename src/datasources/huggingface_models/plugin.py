@@ -70,19 +70,28 @@ class HuggingFaceModelsPlugin(BaseDataSource):
         
         logger.info(f"请求HuggingFace API: {url}")
         
+        logger.info(f"访问HuggingFace API: {url}")
         try:
             response = self.session.get(url, timeout=self.config.get('timeout', 30))
+            logger.info(f"HuggingFace API 响应状态: {response.status_code}")
             response.raise_for_status()
             
             models_data = response.json()
+            logger.info(f"HuggingFace API 从 {url} 获取 {len(models_data)} 个模型")
             return self._parse_models(models_data)
             
         except requests.RequestException as e:
-            logger.error(f"HuggingFace API请求失败: {e}")
+            logger.error(f"HuggingFace API 访问 {url} 失败: {e}")
             return []
     
     def _build_query_params(self) -> Dict[str, Any]:
-        """构建API查询参数"""
+        """构建API查询参数
+        
+        HuggingFace API参数说明:
+        - filter: 单个管道类型
+        - search: 关键词搜索
+        - 使用更智能的过滤策略
+        """
         params = {
             'limit': self.config.get('max_items', 30),
             'sort': self.config.get('sort_by', 'lastModified'),
@@ -90,15 +99,20 @@ class HuggingFaceModelsPlugin(BaseDataSource):
             'full': 'true'  # 获取完整信息
         }
         
-        # 添加模型类型过滤
-        model_types = self.config.get('model_types', [])
-        if model_types:
-            params['filter'] = ','.join(model_types)
+        # 使用搜索关键词代替复杂的filter
+        search = self.config.get('search', 'ai')
+        if search:
+            params['search'] = search
         
         # 添加最小下载量过滤
         min_downloads = self.config.get('min_downloads', 0)
         if min_downloads > 0:
             params['downloads'] = f'gte:{min_downloads}'
+        
+        # 可选：使用单个主要模型类型
+        model_types = self.config.get('model_types', [])
+        if model_types and len(model_types) == 1:
+            params['filter'] = model_types[0]
         
         return params
     
@@ -157,19 +171,16 @@ class HuggingFaceModelsPlugin(BaseDataSource):
             'url': f'https://huggingface.co/{model_id}',
             'source': 'huggingface_models',
             'content_type': 'model',
-            'language': 'python',  # 大多数HuggingFace模型使用Python
-            'stars': likes,  # 使用likes作为stars
-            'forks': 0,  # HuggingFace没有fork概念
-            'author': author,
-            'tags': all_tags,
             'published_at': created_at or datetime.now().isoformat(),
-            'is_ai_related': True,  # 模型默认都是AI相关的，由过滤器确认
             'metadata': {
                 'model_id': model_id,
                 'downloads': downloads,
                 'likes': likes,
+                'author': author,
+                'tags': all_tags,
                 'last_modified': last_modified,
-                'size_bytes': total_size
+                'size_bytes': total_size,
+                'language': 'python'  # 大多数HuggingFace模型使用Python
             }
         }
     
@@ -177,8 +188,8 @@ class HuggingFaceModelsPlugin(BaseDataSource):
         """获取插件信息"""
         return {
             'name': 'huggingface_models',
-            'version': '1.0.0',
-            'description': 'HuggingFace Models 数据源插件，获取最新发布的AI模型',
+            'version': '1.1.0',
+            'description': 'HuggingFace Models 数据源插件，修复了filter参数问题，支持智能搜索',
             'author': 'AI Radar Team',
             'config_schema': {
                 'enabled': {'type': 'bool', 'default': True},
@@ -186,10 +197,7 @@ class HuggingFaceModelsPlugin(BaseDataSource):
                 'timeout': {'type': 'int', 'default': 30},
                 'model_types': {
                     'type': 'list', 
-                    'default': [
-                        'text-generation', 'image-classification', 'text-classification',
-                        'question-answering', 'translation', 'summarization'
-                    ]
+                    'default': ['text-generation', 'image-classification', 'text-classification']
                 },
                 'min_downloads': {'type': 'int', 'default': 100},
                 'sort_by': {
@@ -197,6 +205,7 @@ class HuggingFaceModelsPlugin(BaseDataSource):
                     'default': 'lastModified', 
                     'choices': ['lastModified', 'downloads', 'likes']
                 },
+                'search': {'type': 'str', 'default': 'ai'},
                 'enable_ai_filter': {'type': 'bool', 'default': True}
             }
         }

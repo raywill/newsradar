@@ -50,20 +50,18 @@ class BaseDataSource(ABC):
         return True
     
     def normalize_item(self, item: Dict[str, Any]) -> Dict[str, Any]:
-        """标准化数据项格式"""
+        """标准化数据项格式（新架构）
+        
+        新架构只保留核心字段，其他数据放入metadata
+        """
         normalized = {
             'title': str(item.get('title', '')).strip(),
             'description': str(item.get('description', '')).strip(),
             'url': str(item.get('url', '')).strip(),
             'source': str(item.get('source', self.name)).strip(),
-            'content_type': str(item.get('content_type', 'repository')).strip(),
-            'language': str(item.get('language', '')).strip(),
-            'stars': int(item.get('stars', 0)),
-            'forks': int(item.get('forks', 0)),
-            'author': str(item.get('author', '')).strip(),
-            'tags': list(item.get('tags', [])),
+            'content_type': str(item.get('content_type', 'item')).strip(),
             'published_at': item.get('published_at'),
-            'is_ai_related': bool(item.get('is_ai_related', True))
+            'metadata': dict(item.get('metadata', {}))
         }
         return normalized
     

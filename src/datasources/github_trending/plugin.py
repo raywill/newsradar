@@ -81,8 +81,10 @@ class GitHubTrendingPlugin(BaseDataSource):
             logger.warning(f"未找到 {language} {period} 的URL配置")
             return []
         
+        logger.info(f"访问GitHub Trending URL: {url}")
         try:
             response = self.session.get(url, timeout=self.config.get('timeout', 30))
+            logger.info(f"GitHub Trending [{language}] 响应状态: {response.status_code}")
             response.raise_for_status()
             
             soup = BeautifulSoup(response.text, 'html.parser')
@@ -98,10 +100,11 @@ class GitHubTrendingPlugin(BaseDataSource):
                     logger.warning(f"解析项目失败: {e}")
                     continue
             
+            logger.info(f"GitHub Trending [{language}] 从 {url} 获取 {len(items)} 个项目")
             return items
             
         except requests.RequestException as e:
-            logger.error(f"请求GitHub失败: {e}")
+            logger.error(f"GitHub Trending [{language}] 访问 {url} 失败: {e}")
             return []
     
     def _parse_article(self, article, language: str) -> Dict[str, Any]:
@@ -167,13 +170,15 @@ class GitHubTrendingPlugin(BaseDataSource):
             'url': f'https://github.com/{full_name}',
             'source': 'github_trending',
             'content_type': 'repository',
-            'language': detected_language.lower() if detected_language else language,
-            'stars': stars,
-            'forks': forks,
-            'author': owner,
-            'tags': topics,
             'published_at': datetime.now().isoformat(),
-            'is_ai_related': is_ai_related
+            'metadata': {
+                'language': detected_language.lower() if detected_language else language,
+                'stars': stars,
+                'forks': forks,
+                'author': owner,
+                'tags': topics,
+                'full_name': full_name
+            }
         }
     
     def _parse_number(self, text: str) -> int:
