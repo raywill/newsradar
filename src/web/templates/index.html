@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>🤖 AI应用雷达</h1>
+    <p>自动追踪最新的AI项目、工具和技术</p>
+    <p><small>最后更新: {{ last_updated }}</small></p>
+</div>
+
+<div class="nav">
+    <a href="/">最新项目</a>
+    {% for date_str in stats.keys() %}
+    <a href="/{{ date_str }}.html">{{ date_str }}</a>
+    {% endfor %}
+</div>
+
+{% if stats %}
+<div class="stats">
+    {% for date_str, source_data in stats.items() %}
+    <div class="stat-card">
+        <h3>{{ date_str }}</h3>
+        {% for source, types in source_data.items() %}
+        <div>{{ source }}: {{ types.values()|sum }} 项</div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<h2>最新发现 ({{ total_items }} 项)</h2>
+
+{% for item in items %}
+<div class="item">
+    <h3>
+        <a href="{{ item.url }}" target="_blank">{{ item.title }}</a>
+        {% if item.is_ai_related %}
+        <span class="ai-badge">AI</span>
+        {% endif %}
+    </h3>
+    
+    {% if item.description %}
+    <p>{{ item.description }}</p>
+    {% endif %}
+    
+    <div class="meta">
+        {% if item.author %}作者: {{ item.author }} | {% endif %}
+        {% if item.language %}语言: {{ item.language }} | {% endif %}
+        {% if item.stars %}⭐ {{ item.stars }} | {% endif %}
+        {% if item.forks %}🍴 {{ item.forks }} | {% endif %}
+        来源: {{ item.source_name }} | 
+        发现时间: {{ item.discovered_at[:10] }}
+    </div>
+    
+    {% if item.tags %}
+    <div class="tags">
+        {% for tag in item.tags %}
+        <span class="tag">{{ tag }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,13 @@
+2025-11-29 11:58:51,877 - src.datasources.plugin_manager - INFO - ✅ 已注册内置插件: github_trending
+2025-11-29 11:58:51,877 - src.datasources.plugin_manager - INFO - ✅ 启用插件: github_trending
+2025-11-29 11:58:51,877 - src.crawler - INFO - 开始爬取 1 个插件
+2025-11-29 11:58:53,887 - src.datasources.github_trending.plugin - INFO - GitHub Trending [python]: 获取 17 个项目
+2025-11-29 11:58:55,526 - src.datasources.github_trending.plugin - INFO - GitHub Trending [javascript]: 获取 15 个项目
+2025-11-29 11:58:56,857 - src.datasources.github_trending.plugin - INFO - GitHub Trending [rust]: 获取 21 个项目
+2025-11-29 11:58:58,809 - src.datasources.github_trending.plugin - INFO - GitHub Trending [typescript]: 获取 17 个项目
+2025-11-29 11:58:58,810 - src.datasources.base.github_trending - INFO - 从 github_trending 获取了 50 条有效数据
+2025-11-29 11:58:58,864 - src.crawler - INFO - 插件 github_trending: 获取 50 条，新增 50 条
+2025-11-29 11:58:58,866 - src.crawler - INFO - 爬取完成: 总共 50 条，新增 50 条
+2025-11-29 11:58:58,876 - src.web.generator - INFO - 首页生成完成: /Users/xiaochu.yh/code/raywill/newsradar/static/index.html
+2025-11-29 11:58:58,879 - src.web.generator - INFO - 历史页面生成完成: 2025-11-29.html
+2025-11-29 11:58:58,880 - src.web.generator - INFO - 所有页面生成完成

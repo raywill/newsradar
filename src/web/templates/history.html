@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}AI应用雷达 - {{ date }} 历史记录{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>📅 {{ date }} 的历史记录</h1>
+    <p>共发现 {{ total_items }} 个AI相关项目</p>
+</div>
+
+<div class="nav">
+    <a href="/">返回最新</a>
+</div>
+
+{% for item in items %}
+<div class="item">
+    <h3>
+        <a href="{{ item.url }}" target="_blank">{{ item.title }}</a>
+        {% if item.is_ai_related %}
+        <span class="ai-badge">AI</span>
+        {% endif %}
+    </h3>
+    
+    {% if item.description %}
+    <p>{{ item.description }}</p>
+    {% endif %}
+    
+    <div class="meta">
+        {% if item.author %}作者: {{ item.author }} | {% endif %}
+        {% if item.language %}语言: {{ item.language }} | {% endif %}
+        {% if item.stars %}⭐ {{ item.stars }} | {% endif %}
+        {% if item.forks %}🍴 {{ item.forks }} | {% endif %}
+        来源: {{ item.source_name }}
+    </div>
+    
+    {% if item.tags %}
+    <div class="tags">
+        {% for tag in item.tags %}
+        <span class="tag">{{ tag }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endfor %}
+{% endblock %}
