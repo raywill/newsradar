@@ -53,12 +53,30 @@ git push -u origin main
 
 echo "✅ 代码推送完成！"
 echo ""
-echo "📋 下一步操作:"
+echo "📋 初始化GitHub Pages..."
+
+# 检查并初始化gh-pages分支
+if ! git branch -a | grep -q "gh-pages"; then
+    echo "🔄 创建gh-pages分支..."
+    if [ -f "init_gh_pages.sh" ]; then
+        ./init_gh_pages.sh
+    else
+        echo "⚠️  init_gh_pages.sh 脚本未找到，请手动创建gh-pages分支"
+    fi
+else
+    echo "✅ gh-pages分支已存在"
+fi
+
+echo ""
+echo "📋 完成部署:"
 echo "1. 访问 https://github.com/$(git remote get-url origin | sed 's/.*github.com[:\/]\(.*\)\.git/\1/')"
 echo "2. 进入 Settings → Pages"
 echo "3. 选择 Deploy from a branch"
 echo "4. 选择 gh-pages 分支"
-echo "5. 等待几分钟，访问生成的GitHub Pages URL"
+echo "5. 保存设置"
+echo "6. 进入 Actions 页面，手动触发 '爬取数据并部署' 工作流"
+echo "7. 等待工作流完成（约5-10分钟）"
+echo "8. 访问生成的GitHub Pages URL"
 echo ""
 echo "🔄 工作流将自动运行:"
 echo "- 每天8:00和20:00（北京时间）自动爬取"
